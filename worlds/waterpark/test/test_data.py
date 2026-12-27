@@ -4,10 +4,11 @@ Checks on the tables only, no multiworld is built here so it's fast
 import unittest
 from collections import Counter
 
+from ..data.mission_data import mission_table
 from ..data.research_data import research_table
 from ..items import item_name_to_id
 from ..locations import location_name_to_id
-from ..rules import STAR_REQUIREMENTS
+from ..rules import star_groups
 
 
 class TestData(unittest.TestCase):
@@ -23,8 +24,22 @@ class TestData(unittest.TestCase):
                     self.assertIn(parent, research_table)
                     self.assertLessEqual(research_table[parent].tier, research.tier)
 
+    def test_mission_techs_exists(self) -> None:
+        for key, mission in mission_table.items():
+            for stage in mission.stages:
+                techs = [
+                    tech
+                    for condition in stage
+                    for group in condition.techs
+                    for tech in group
+                ]
+
+                for tech in techs:
+                    with self.subTest(mission=key, tech=tech):
+                        self.assertTrue(tech in research_table)
+
     def test_star_researches_are_in_a_lower_tier(self) -> None:
-        for stars, keys in STAR_REQUIREMENTS.items():
-            for key in keys:
-                with self.subTest(stars=stars, research=key):
-                    self.assertLess(research_table[key].tier, stars)
+        for stars in range(1, 6):
+            for group in star_groups(stars):
+                with self.subTest(stars=stars, group=group[0]):
+                    self.assertLess(research_table[group[0]].tier, stars)

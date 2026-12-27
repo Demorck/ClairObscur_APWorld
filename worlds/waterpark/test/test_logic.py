@@ -1,19 +1,21 @@
 from . import WaterparkTestBase
 from ..data.research_data import research_table
 from ..locations import action_location_name
-from ..rules import STAR_REQUIREMENTS
+from ..rules import star_groups
 
 
 class TestFiveStars(WaterparkTestBase):
     options = {"goal_stars": 5, "clean_trash_number": 10}
 
     def test_each_star_research_blocks_the_next_tier(self) -> None:
-        for stars, keys in STAR_REQUIREMENTS.items():
-            for key in keys:
-                name = research_table[key].readable_name
-                with self.subTest(stars=stars, missing=name):
+        for stars in range(1, 6):
+            for group in star_groups(stars):
+                names = {research_table[key].readable_name for key in group if key in research_table}
+                with self.subTest(stars=stars, missing=group[0]):
                     state = self.multiworld.get_all_state()
-                    state.remove(self.get_item_by_name(name))
+                    for item in self.get_items_by_name(names):
+                        state.remove(item)
+
                     if stars == 5:
                         self.assertFalse(state.can_reach_location("Goal reached", self.player))
                     else:
@@ -52,3 +54,12 @@ class TestOneAction(WaterparkTestBase):
 
     def test_the_only_step_is_open_at_start(self) -> None:
         self.assertTrue(self.can_reach_location(action_location_name("Clean trash", 1)))
+
+class TestPrimary(WaterparkTestBase):
+    options = {"goal_stars": 3, "mission_type": "primary"}
+
+    def test_only_the_end_of_the_missions(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)
+                 if location.name.startswith(("Mission", "Museum"))}
+        self.assertEqual({"Mission - Get Your First Star!", "Mission - Road to the Second Star",
+                          "Mission - Get Your Second Star!", "Mission - Road to the Third Star"}, names)
