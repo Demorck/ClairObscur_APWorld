@@ -2,8 +2,9 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from worlds.waterpark.const import BASE_OFFSET, LOCATION_OFFSET, ACTIONS
-from worlds.waterpark.data.mission_data import MissionData, ConditionData, mission_table
+from worlds.waterpark.data.mission_data import MissionData, ConditionData, star_missions
 from worlds.waterpark.data.research_data import ResearchData, research_table
+from worlds.waterpark.options import MissionType, MuseumMission
 
 
 class WaterparkSimulatorLocationData(NamedTuple):
@@ -28,11 +29,39 @@ def mission_stage_location_name(mission: MissionData, stage_number: int) -> str:
     return f"Mission - {mission.readable_name}: Finish stage {stage_number}"
 
 
+def mission_end_location_name(mission: MissionData) -> str:
+    return f"Mission - {mission.readable_name}"
+
+
+def museum_location_name(index: int) -> str:
+    return f"Museum - Mission {index}"
+
+
+def mission_checks(mission: MissionData, mission_type: int) -> dict[str, tuple[tuple[str, ...], ...]]:
+    checks: dict[str, tuple[tuple[str, ...], ...]] = {}
+    groups: tuple[tuple[str, ...], ...] = ()
+
+    for i, stage in enumerate(mission.stages, start=1):
+        groups += tuple(group for condition in stage for group in condition.techs)
+        conditions = [condition for condition in stage if condition.is_check]
+
+        if mission_type >= MissionType.option_condition:
+            for conditions in conditions:
+                checks[mission_location_name(mission, conditions)] = groups
+
+        if mission_type >= MissionType.option_stage and conditions:
+            checks[mission_stage_location_name(mission, i)] = groups
+
+    checks[mission_end_location_name(mission)] = groups
+
+    return checks
+
+
 # Same as items.
 # Ends at 243 but in case of future updates, ends at 400
 research_location: dict[str, WaterparkSimulatorLocationData] = {
     research_location_name(research): WaterparkSimulatorLocationData(research.id, f"Tier {research.tier}", "Research")
-    for research in research_table.values()
+    for research in research_table.values() if research.in_tree
 }
 
 
@@ -52,29 +81,17 @@ def action_location() -> dict[str, WaterparkSimulatorLocationData]:
 
 # 401 + 200 = 601 wow
 def mission_location() -> dict[str, WaterparkSimulatorLocationData]:
-    current_id = 601
-    result: dict[str, WaterparkSimulatorLocationData] = {}
-    for mission in mission_table.values():
-        for index, stage in enumerate(mission.stages, start=1):
-            for condition in stage:
-                if not condition.is_check:
-                    continue
+    names = [museum_location_name(i) for i in range(1, MuseumMission.range_end + 1)]
+    for mission in star_missions.values():
+        names += mission_checks(mission, MissionType.option_condition)
 
-                name = mission_location_name(mission, condition)
-                if name in result:
-                    raise ValueError(f"Mission {name} already exists")
+    if len(names) != len(set(names)):
+        raise ValueError("Two missions have the same name")
 
-                result[name] = WaterparkSimulatorLocationData(current_id, f"Tier {mission.tier}", "Missions")
-                current_id += 1
-
-            name = mission_stage_location_name(mission, index)
-            result[name] = WaterparkSimulatorLocationData(current_id, f"Tier {mission.tier}", "Missions")
-            current_id += 1
-
-        result[mission.readable_name] = WaterparkSimulatorLocationData(current_id, f"Tier {mission.tier}", "Missions")
-        current_id += 1
-
-    return result
+    return {
+        name: WaterparkSimulatorLocationData(current_id, "Missions", "Missions")
+        for current_id, name in enumerate(names, start=601)
+    }
 
 
 other_locations: dict[str, WaterparkSimulatorLocationData] = {}

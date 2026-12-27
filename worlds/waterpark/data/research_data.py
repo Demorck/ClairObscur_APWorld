@@ -8,6 +8,7 @@ class ResearchData(NamedTuple):
     tier: int
     type: TypePark = TypePark.BASE
     requires: tuple[str, ...] | None = None
+    in_tree: bool = True
 
 
 research_table: dict[str, ResearchData] = {
@@ -254,4 +255,30 @@ research_table: dict[str, ResearchData] = {
     "Food_Stall_1"                : ResearchData(241, "Hot Dog Stand", tier=0),
     "Trash_Can_0"                 : ResearchData(242, "Rusty Trash Bin", tier=0),
     "Showers_0"                   : ResearchData(243, "Rusty Showers", tier=0),
+    "Well_Fountains_3"            : ResearchData(244, "Wellness Fountains Level 3", tier=3, in_tree=False),
+    "Well_Hottubs_3"              : ResearchData(245, "Wellness Hot Tubs Level 3", tier=3, in_tree=False),
+    "Well_Stones_3"               : ResearchData(246, "Wellness Stones", tier=3, in_tree=False),
+    "Well_Fence_3"                : ResearchData(247, "Wellness Fences Level 3", tier=3, in_tree=False),
+    "Well_Sauna_3"                : ResearchData(248, "Wellness Saunas Level 3", tier=3, in_tree=False),
+    "Well_Lounge_3"               : ResearchData(249, "Wellness Loungers Level 3", tier=3, in_tree=False),
+    "Well_Pool_3"                 : ResearchData(250, "Wellness Pools Level 3", tier=3, in_tree=False),
+    "Well_Slide_3"                : ResearchData(251, "Wellness Slides Level 3", tier=3, in_tree=False),
+    "Well_Fountains_4"            : ResearchData(252, "Wellness Fountains Level 4", tier=4, in_tree=False),
+    "Well_Hottubs_4"              : ResearchData(253, "Wellness Hot Tubs Level 4", tier=4, in_tree=False),
+    "Well_Fence_4"                : ResearchData(254, "Wellness Fences Level 4", tier=4, in_tree=False),
+    "Well_Pool_4"                 : ResearchData(255, "Wellness Pools Level 4", tier=4, in_tree=False),
+    "Well_Candles_1"              : ResearchData(256, "Wellness Candles", tier=4, in_tree=False),
+    "Well_Slide_4"                : ResearchData(257, "Wellness Slides Level 4", tier=4, in_tree=False),
+    "Well_Sauna_4"                : ResearchData(258, "Wellness Saunas Level 4", tier=4, in_tree=False),
+    "Well_Lounge_4"               : ResearchData(259, "Wellness Loungers Level 4", tier=4, in_tree=False),
+    "Well_Lounge_Massage"         : ResearchData(260, "Wellness Massage Lounger", tier=4, in_tree=False),
+    "Well_Statue_5"               : ResearchData(261, "Wellness Statue", tier=5, in_tree=False),
+    "Well_Fence_5"                : ResearchData(262, "Wellness Fences Level 5", tier=5, in_tree=False),
+    "Well_Hottubs_5"              : ResearchData(263, "Wellness Hot Tubs Level 5", tier=5, in_tree=False),
+    "Well_Lounge_5"               : ResearchData(264, "Wellness Loungers Level 5", tier=5, in_tree=False),
+    "Well_Lounge_Vichy"           : ResearchData(265, "Wellness Vichy Lounger", tier=5, in_tree=False),
+    "Well_Pool_5"                 : ResearchData(266, "Wellness Pools Level 5", tier=5, in_tree=False),
+    "Well_Sauna_5"                : ResearchData(267, "Wellness Saunas Level 5", tier=5, in_tree=False),
+    "Well_Koi_Pond"               : ResearchData(268, "Wellness Koi Pond", tier=5, in_tree=False),
+    "Well_Slide_5"                : ResearchData(269, "Wellness Slides Level 5", tier=5, in_tree=False),
 }

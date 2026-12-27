@@ -43,7 +43,7 @@ mission_table: dict[str, MissionData] = {
             ConditionData("Deal with 5 Smelly visitors"),
         ),
         (own("Tips_1"),),
-        (own("Drink_Stall_1"),),
+        (ConditionData("Build 1 lemonade stand", (("Drink_Stall_1",),)),),
         (ConditionData("Sell Lemonade x 10"),),
         (own("Trash_Bag_1"),),
         (own("Park_Size_1"),),
@@ -55,7 +55,7 @@ mission_table: dict[str, MissionData] = {
             ConditionData("Earn $6,000"),
             ConditionData("Have 2 pools (level 1 or more)", (having_pool_lvl1,)),
             ConditionData("Have 1 slide (level 1 or more)", (having_slide_lvl1,)),
-            ConditionData("Have 125 decoration points"),
+            ConditionData("Have 125 decoration points", (("Decorations_Park_1",),)),
         ),
     )),
     "ParkRating2_5": MissionData("Road to the Third Star", tier=2, stages=(
@@ -70,7 +70,7 @@ mission_table: dict[str, MissionData] = {
         (ConditionData("Empty your Trash Bins x 5"),),
         (ConditionData("Have 3 showers (level 1 or more)", (having_showers_lvl1,)),),
         (own("Food_Vending_Machine_1"),),
-        (own("Food_Vending_Machine_1"),),
+        (ConditionData("Build 1 snack vending machine", (("Food_Vending_Machine_1",),)),),
         (ConditionData("Sell items via your vending machines x 15"),),
         (ConditionData("Buy 30 techs in total"),),
         (ConditionData("Repaired Buildings x 20"),),
@@ -82,7 +82,7 @@ mission_table: dict[str, MissionData] = {
             ConditionData("Have 2 pools (level 2 or more)", (having_pool_lvl2,)),
             ConditionData("Deal with 5 Pervert visitors"),
             ConditionData("Mop up puddles x 15"),
-            ConditionData("Have 500 decoration points"),
+            ConditionData("Have 500 decoration points", (("Decorations_Park_2",),)),
         ),
     )),
     "ParkRating3_5": MissionData("Road to the Fourth Star", tier=3, stages=(
@@ -93,7 +93,7 @@ mission_table: dict[str, MissionData] = {
         (ConditionData("Buy Posters in the Shop x 1"),),
         (ConditionData("Hang the posters around town x 3"),),
         (own("Drink_Vending_1"),),
-        (own("Drink_Vending_1"),),
+        (ConditionData("Build 1 drink vending machine", (("Drink_Vending_1",),)),),
         (ConditionData("Sell items via your vending machines x 30"),),
         (own("Tazer_1"),),
         (ConditionData("Taze nasty guests x 15"),),
@@ -106,7 +106,7 @@ mission_table: dict[str, MissionData] = {
             ConditionData("Have 2 slides (level 3 or more)", (having_slide_lvl3,)),
             ConditionData("Have 3 diving boards (level 3 or more)", (having_diving_board_lvl3,)),
             ConditionData("Save drowning guests x 5"),
-            ConditionData("Have 1000 decoration points"),
+            ConditionData("Have 1000 decoration points", (("Decorations_Park_3",),)),
         ),
     )),
     "ParkRating4_5": MissionData("Road to the Fifth Star", tier=4, stages=(
@@ -115,7 +115,7 @@ mission_table: dict[str, MissionData] = {
         (own("Run_1"),),
         (ConditionData("Deal with 20 Smelly visitors"),),
         (own("Food_Stall_2"),),
-        (own("Food_Stall_2"),),
+        (ConditionData("Build 1 ice cream stand", (("Food_Stall_2",),)),),
         (ConditionData("Sell Ice Cream x 20"),),
         (own("Trash_Bag_3"),),
         (ConditionData("Suck trash x 25"),),
@@ -127,7 +127,7 @@ mission_table: dict[str, MissionData] = {
             ConditionData("Earn $500,000"),
             ConditionData("Have 2 pools (level 4 or more)", (having_pool_lvl4,)),
             ConditionData("Have 2 slides (level 4 or more)", (having_slide_lvl4,)),
-            ConditionData("Have 2500 decoration points"),
+            ConditionData("Have 2500 decoration points", (("Decorations_Park_4",),)),
         ),
     )),
     "ParkRating6": MissionData("Get Your Diamond Stars!", tier=5, stages=(
@@ -577,4 +577,8 @@ mission_table: dict[str, MissionData] = {
     "WellnessMission_END": MissionData("Zen and the Art of Pool Maintenance", tier=5, stages=(
         (ConditionData("Give $500,000 to Yogi"),),
     )),
+}
+
+star_missions: dict[str, MissionData] = {
+    key: mission for key, mission in mission_table.items() if key.startswith("ParkRating")
 }

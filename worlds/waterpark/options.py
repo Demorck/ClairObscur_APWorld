@@ -32,6 +32,7 @@ class MuseumMission(Range):
     How much mission from museum gives location. The type of museum (fantasy, aztec, etc. is whatever you want)
     Does nothing if MissionType is set to primary
     """
+    display_name = "Museum mission count"
     range_start = 0
     range_end = 100
     default = 10
@@ -175,6 +176,7 @@ class WaterparkSimulatorOptions(PerGameCommonOptions):
 
 
 OPTIONS_GROUP = [
+    OptionGroup("Missions", [MissionType, MuseumMission]),
     OptionGroup(
         "Action locations", [
             ToggleActionLocations,
