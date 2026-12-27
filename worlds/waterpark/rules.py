@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from rule_builder.rules import HasAll, Has
+from rule_builder.rules import HasAll, Has, And, HasAny
 from worlds.waterpark.data.research_data import research_table
 from worlds.waterpark.locations import research_location_name
 
@@ -20,6 +20,9 @@ STAR_REQUIREMENTS: dict[int, tuple[str, ...]] = {
 
 def has_researches(keys: tuple[str, ...]) -> HasAll:
     return HasAll(*(research_table[key].readable_name for key in keys))
+
+def has_groups(groups: tuple[tuple[str, ...], ...]) -> And:
+    return And(*(HasAny(*(research_table[key].readable_name for key in group)) for group in groups))
 
 
 def set_rules(world: "WaterparkSimulatorWorld") -> None:

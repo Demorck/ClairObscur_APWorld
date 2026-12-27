@@ -69,6 +69,9 @@ class WaterparkSimulatorWorld(World):
             "options": self.options.as_dict(
                 "goal_stars",
 
+                # Missions
+                "mission_type", "museum_mission",
+
                 # Actions
                 "toggle_action_locations", "clean_trash_number", "clean_trash_amount", "build_number",
                 "build_amount", "visitor_slide_number", "visitor_slide_amount", "sell_ticket_number",

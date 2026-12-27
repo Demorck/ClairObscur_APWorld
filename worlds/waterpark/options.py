@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Range, PerGameCommonOptions, StartInventory, Toggle, OptionGroup
+from Options import Range, PerGameCommonOptions, StartInventory, Toggle, OptionGroup, Choice
 
 
 class GoalStars(Range):
@@ -14,6 +14,27 @@ class GoalStars(Range):
     range_end = 5
     default = 5
 
+class MissionType(Choice):
+    """
+    What kind of mission are locations
+    Primary: Only missions that gives stars are location
+    Mission: Every mission gives location (except for Museum one that a number of missions) + primary
+    Condition: Every little check in every mission gives location (that's a lot) + mission + primary
+    """
+    display_name = "Mission type"
+    option_primary = 0
+    option_stage = 1
+    option_condition = 2
+    default = 1
+
+class MuseumMission(Range):
+    """
+    How much mission from museum gives location. The type of museum (fantasy, aztec, etc. is whatever you want)
+    Does nothing if MissionType is set to primary
+    """
+    range_start = 0
+    range_end = 100
+    default = 10
 
 ########################
 ####### ACTION #########
@@ -136,6 +157,10 @@ class WaterparkStartInventory(StartInventory):
 @dataclass
 class WaterparkSimulatorOptions(PerGameCommonOptions):
     goal_stars: GoalStars
+
+    mission_type: MissionType
+    museum_mission: MuseumMission
+
     toggle_action_locations: ToggleActionLocations
     clean_trash_number: CleanTrashNumberLocations
     clean_trash_amount: CleanTrashAmountForEach

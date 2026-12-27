@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 class WaterparkSimulatorLocation(Location):
     game = GAME_NAME
 
-def add_actions_locations(world: "WaterparkSimulatorWorld", region: Region) -> None:
+def add_actions_locations(world: "WaterparkSimulatorWorld") -> None:
     goal = world.options.goal_stars.value
 
     def intern(option: int, action_name: str):
