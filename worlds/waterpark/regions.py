@@ -1,10 +1,9 @@
 from typing import TYPE_CHECKING
 
 from BaseClasses import Location, Region
-from Options import Range
 from worlds.waterpark.const import GAME_NAME, MUSEUM_TIER
 from worlds.waterpark.data.mission_data import star_missions
-from worlds.waterpark.locations import location_table, action_location_name, name, mission_checks, museum_location_name
+from worlds.waterpark.locations import location_table, action_location_name, mission_checks, museum_location_name
 from worlds.waterpark.options import MissionType
 
 if TYPE_CHECKING:

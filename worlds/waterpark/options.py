@@ -14,6 +14,7 @@ class GoalStars(Range):
     range_end = 5
     default = 5
 
+
 class MissionType(Choice):
     """
     What kind of mission are locations
@@ -27,6 +28,7 @@ class MissionType(Choice):
     option_condition = 2
     default = 1
 
+
 class MuseumMission(Range):
     """
     How much mission from museum gives location. The type of museum (fantasy, aztec, etc. is whatever you want)
@@ -36,6 +38,7 @@ class MuseumMission(Range):
     range_start = 0
     range_end = 100
     default = 10
+
 
 ########################
 ####### ACTION #########

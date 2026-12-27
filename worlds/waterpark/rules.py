@@ -1,13 +1,14 @@
 from typing import TYPE_CHECKING
 
-from rule_builder.rules import HasAll, Has, And, HasAny
+from rule_builder.rules import Has, And, HasAny
 from worlds.waterpark.data.mission_data import star_missions
 from worlds.waterpark.data.research_data import research_table
-from worlds.waterpark.locations import research_location_name, mission_checks, mission_end_location_name, \
+from worlds.waterpark.locations import mission_checks, mission_end_location_name, \
     museum_location_name
 
 if TYPE_CHECKING:
     from worlds.waterpark import WaterparkSimulatorWorld
+
 
 def has_groups(groups: tuple[tuple[str, ...], ...]) -> And:
     """
@@ -26,6 +27,7 @@ def has_groups(groups: tuple[tuple[str, ...], ...]) -> And:
 
     return And(*any_rules)
 
+
 def star_groups(stars: int) -> tuple[tuple[str, ...], ...]:
     return tuple(
         group
@@ -34,6 +36,7 @@ def star_groups(stars: int) -> tuple[tuple[str, ...], ...]:
         for condition in stage
         for group in condition.techs
     )
+
 
 def set_mission_rules(world: "WaterparkSimulatorWorld") -> None:
     locations = {location.name: location for location in world.get_locations()}

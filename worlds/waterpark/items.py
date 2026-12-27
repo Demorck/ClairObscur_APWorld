@@ -12,6 +12,7 @@ class WaterparkSimulatorItemData(NamedTuple):
     group: str
     quantity: int = 1
 
+
 research_items: dict[str, WaterparkSimulatorItemData] = {
     research.readable_name: WaterparkSimulatorItemData(research.id, IC.progression, "Research")
     for research in research_table.values()
